@@ -57,7 +57,7 @@ python3 - $APP/www/doctor.html <<'PY'
 import sys,re
 p=sys.argv[1];h=open(p,encoding='utf-8').read()
 h=re.sub(r'أكواد تجريبية:.*?</p>','يدخل الطبيب بكوده الثابت، ثم يطلب من المريض كود OTP المتغير الحالي من شاشته.</p>',h,count=1,flags=re.S)
-h=h.replace('placeholder="••••••"','placeholder="••••••"').replace('placeholder="••••••"','placeholder="••••••"')
+h=h.replace('placeholder="884120"','placeholder="••••••"').replace('placeholder="731645"','placeholder="••••••"')
 open(p,'w',encoding='utf-8').write(h)
 PY
 python3 - $APP/www/js/api.js <<'PY'
@@ -65,8 +65,8 @@ import sys
 p=sys.argv[1];s=open(p,encoding='utf-8').read()
 s=s.replace("const API_URL = 'php/api.php';","const API_URL = (typeof window !== 'undefined' && window.NHW_SERVER_URL) ? String(window.NHW_SERVER_URL).replace(/\\/+$/, '') + '/php/api.php' : 'php/api.php';")
 s=s.replace("  if (action === 'state') return { ok: true, data: store };","  if (window.nhwLocalExtra) { const extra = window.nhwLocalExtra(action, payload, store, saveLocalStore); if (extra) return extra; }\n  if (action === 'state') return { ok: true, data: store };")
-s=s.replace("const res = await fetch(url, payload ? {","const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 8000);\n    const res = await fetch(url, payload ? { signal: ctl.signal,")
-s=s.replace("} : { method: 'GET' });\n    const text = await res.text();","} : { method: 'GET', signal: ctl.signal });\n    clearTimeout(tmo);\n    const text = await res.text();")
+if "AbortController" not in s: s=s.replace("const res = await fetch(url, payload ? {","const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 8000);\n    const res = await fetch(url, payload ? { signal: ctl.signal,")
+if "signal: ctl.signal });" not in s: s=s.replace("} : { method: 'GET' });\n    const text = await res.text();","} : { method: 'GET', signal: ctl.signal });\n    clearTimeout(tmo);\n    const text = await res.text();")
 open(p,'w',encoding='utf-8').write(s)
 PY
 python3 - $APP/www/assets <<'PY'
@@ -78,4 +78,4 @@ for f in glob.glob(sys.argv[1]+'/logo*.svg'):
 PY
 grep -c "NHW_SERVER_URL" $APP/www/js/api.js
 # hide example OTP values that belong to real mock accounts
-sed -i -e 's/مثال: •••••• أو ••••••/••••••/g' -e 's/Example: •••••• or ••••••/••••••/g' -e 's/••••••/••••••/g' -e 's/••••••/••••••/g' $APP/www/js/shared.js $APP/www/js/drawer.js $APP/www/scan.html $APP/www/index.html $APP/www/patient.html
+sed -i -e 's/مثال: 731645 أو 482910/••••••/g' -e 's/Example: 731645 or 482910/••••••/g' -e 's/884120/••••••/g' -e 's/552910/••••••/g' $APP/www/js/shared.js $APP/www/js/drawer.js $APP/www/scan.html $APP/www/index.html $APP/www/patient.html

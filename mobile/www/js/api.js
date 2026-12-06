@@ -150,6 +150,7 @@ function handleLocalFallback(action, payload, query) {
   const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
   if (window.nhwLocalExtra) { const extra = window.nhwLocalExtra(action, payload, store, saveLocalStore); if (extra) return extra; }
+  if (window.nhwLocalExtra) { const extra = window.nhwLocalExtra(action, payload, store, saveLocalStore); if (extra) return extra; }
   if (action === 'state') return { ok: true, data: store };
 
   if (action === 'register_patient') {
