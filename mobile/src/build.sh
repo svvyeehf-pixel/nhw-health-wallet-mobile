@@ -4,7 +4,7 @@ set -e
 REPO=$1; APP=$2
 rm -rf $APP/www && mkdir -p $APP/www
 cp -r $REPO/index.html $REPO/patient.html $REPO/doctor.html $REPO/moh.html $REPO/css $REPO/js $REPO/assets $APP/www/
-cp $APP/src/app.css $APP/src/app.js $APP/src/server-config.js $APP/src/face.js $APP/src/face-local.js $APP/src/enroll.js $APP/src/scan.js $APP/src/scan.css $APP/src/nav.js $APP/src/tour.js $APP/src/tour.css $APP/src/scan.html $APP/src/barcode.js $APP/src/barcode-scan.js $APP/src/dev.html $APP/src/dev.js $APP/src/rx-scan.js $APP/src/extras.js $APP/src/scan-i18n.js $APP/src/reminders.js $APP/src/admin-ui.js $APP/src/doctor-flow.js $APP/src/admin-ui.css $APP/www/
+cp $APP/src/app.css $APP/src/app.js $APP/src/server-config.js $APP/src/face.js $APP/src/face-local.js $APP/src/enroll.js $APP/src/scan.js $APP/src/scan.css $APP/src/nav.js $APP/src/nav-i18n.js $APP/src/tour.js $APP/src/tour.css $APP/src/scan.html $APP/src/barcode.js $APP/src/barcode-scan.js $APP/src/dev.html $APP/src/dev.js $APP/src/rx-scan.js $APP/src/extras.js $APP/src/scan-i18n.js $APP/src/reminders.js $APP/src/admin-ui.js $APP/src/doctor-flow.js $APP/src/admin-ui.css $APP/www/
 
 mkdir -p $APP/www/fonts $APP/www/icons; cp $APP/src/icons/* $APP/www/icons/; cp $APP/src/fonts/ElMessiri.ttf $APP/www/fonts/
 python3 - $APP/www/js/drawer.js <<'PYD'
@@ -33,7 +33,7 @@ if 'patient.html' in p:
 if 'patient.html' in p:
     h=h.replace('</body>','  <script src="reminders.js"></script>\n</body>')
 if 'scan.html' not in p:
-    h=h.replace('</body>','  <script src="nav.js"></script>\n</body>')
+    h=h.replace('</body>','  <script src="nav.js"></script>\n  <script src="nav-i18n.js"></script>\n</body>')
 h=h.replace('</head>','  <link rel="stylesheet" href="admin-ui.css">\n  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">\n  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n  <link rel="manifest" href="icons/manifest.webmanifest">\n  <meta name="apple-mobile-web-app-title" content="محفظة صحية">\n</head>',1)
 h=h.replace('</body>','  <script src="admin-ui.js"></script>\n  <script src="doctor-flow.js"></script>\n</body>',1)
 import re as _re
